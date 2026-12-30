@@ -503,6 +503,7 @@ function showNeeds() {
     const bad = r.note, li = el("li", {className: bad ? "bad" : r.missing.length ? "missing" : ""}, el("span", {textContent: r.what}), el("span", {textContent: r.missing.length && r.size ? (r.about ? "about " : "") + size(r.size) : ""}));
     const names = (a) => a.length > 5 ? a.slice(0, 4).join(", ") + ` and ${a.length - 4} more` : a.join(", ");
     li.append(el("small", {textContent: bad ? `${r.maker}. ${r.note}` : r.own ? `${r.maker}: your own files` : `${r.maker}: ${r.missing.length ? names(r.missing) + (r.here.length ? `. ${r.here.length} already here` : "") : names(r.here) + ", already here"}`}));
+    if (r.unused?.length) li.append(el("small", {textContent: `Not used in this folder: ${names(r.unused)}`}));
     return li;
   }));
   const best = p.france === false && spec.source === "bdtopo" && p.suggested?.[0];
@@ -625,7 +626,7 @@ function job() {
   const failed = b.failed ? `, ${b.failed} to try again` : "", bar = $("job-bar");
   const get = b.kind === "fetch", load = b.load, share = load && Math.min(1, load.done / (load.of || 1));
   $("job-text").textContent = {
-    running: load ? `${load.step}: ${Math.floor(share * 100)}% of ${size(load.of)}${b.left ? `, about ${time(b.left)} left` : ""}` : get ? b.log.at(-1) ?? "Starting" : b.total ? `Building ${b.map}: ${b.done} of ${b.total} tiles${failed}${b.left ? `, about ${time(b.left)} left` : ""}` : `Building ${b.map}: ${b.log.at(-1) ?? "starting"}`,
+    running: load ? `${load.step}: ${Math.floor(share * 100)}% of ${size(load.of)}${load.speed ? `, ${(load.speed / 1e6).toFixed(1)} MB/s` : ""}${b.left ? `, about ${time(b.left)} left` : ""}` : get ? b.log.at(-1) ?? "Starting" : b.total ? `Building ${b.map}: ${b.done} of ${b.total} tiles${failed}${b.left ? `, about ${time(b.left)} left` : ""}` : `Building ${b.map}: ${b.log.at(-1) ?? "starting"}`,
     done: get ? "The data is ready" : `${b.map}${b.web ? " for the web" : ".img"} is ready, built in ${time(b.seconds)}`,
     stopped: get || !b.total ? "Stopped. The next download carries on from there" : `Stopped: ${b.done} of ${b.total} tiles are kept for next time`,
     failed: get || !b.total ? b.log.at(-1) ?? "It did not work" : `${b.map} could not be built. See the details.`,

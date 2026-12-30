@@ -69,7 +69,7 @@ The two are very close. In the mountains, BD TOPO knows more streams, springs, p
 
 > **Ski touring:** the slope colours are computed, and slightly smoothed. They do not show the flat ground that an avalanche can reach below a slope. When zoomed out, small steep spots are left out: choose your line close up. They never replace the avalanche bulletin and your own eyes.
 
-*Styles are intended to be used at small scales. They diverge from IGN styles at larger scales.*
+*The styles are made for large scales (zoomed in). If you zoom out, they no longer follow IGN's.*
 
 ## Installing
 
@@ -114,7 +114,9 @@ Please go easy on these servers: they are free, and Geofabrik slows down or bloc
 
 ### Your own files
 
-If you already have the data, for example the whole of France, give the paths in `config.json`. They are always used first, and nothing is downloaded in their place:
+**One department of BD TOPO**, if IGN's server is slow or if you already have it: download the GPKG archive in Lambert-93 from [IGN](https://cartes.gouv.fr) or a mirror such as [data.cquest.org](https://data.cquest.org), unpack it, and put the folder as it is in `data/bdtopo/`. No need to rename anything: Ossau finds the file by the department code in its name, such as `D031`. If something in there cannot be used, the *Data* part of the interface says why.
+
+**The whole of France, or data kept elsewhere**: give the paths in `config.json`. They are always used first, and nothing is downloaded in their place:
 
 ```json
 {

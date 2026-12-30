@@ -98,8 +98,11 @@ class Build:
                 continue
             if line.startswith("PROGRESS "):
                 _, done, of, step = line.split(" ", 3)
-                info["load"] = {"done": int(done), "of": int(of), "step": step}
-                info.setdefault("load0", (time.time(), int(done)))
+                now, done = time.time(), int(done)
+                # speed of this file in the last 20 seconds: another server can be a hundred times slower
+                seen = [x for x in info.get("seen", []) if x[0] > now - 20] if step == info.get("load", {}).get("step") else []
+                info["seen"] = [*seen, (now, done)]
+                info["load"] = {"done": done, "of": int(of), "step": step}
                 continue
             if line.startswith("All the data is"):
                 info.pop("load", None)
@@ -131,9 +134,10 @@ class Build:
         seconds = (i.get("end") or time.time()) - i["start"]
         new = i["done"] - i.get("before", 0)
         left = (time.time() - i["first"]) / new * (i["total"] - i["done"]) if i["state"] == "running" and new else None
-        load = i.get("load")
-        if load and i["state"] == "running" and load["done"] > i["load0"][1] and time.time() - i["load0"][0] > 3:
-            left = (time.time() - i["load0"][0]) / (load["done"] - i["load0"][1]) * (load["of"] - load["done"])
+        load, seen = i.get("load"), i.get("seen")
+        if load and i["state"] == "running" and seen[-1][1] > seen[0][1] and time.time() - seen[0][0] > 3:
+            speed = (seen[-1][1] - seen[0][1]) / (time.time() - seen[0][0])
+            load, left = {**load, "speed": round(speed)}, (load["of"] - load["done"]) / speed
         return {**{k: i[k] for k in ("kind", "map", "web", "state", "done", "total", "failed", "log")}, "load": load, "seconds": round(seconds), "left": left and round(left)}
 
 

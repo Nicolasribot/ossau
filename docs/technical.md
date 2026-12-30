@@ -82,6 +82,9 @@ Needs Java and Python 3. mkgmap (r4924) is downloaded to `tools/`; to use your o
 | `heights/10_516_378.tif` | a square of about 28 km, at zoom level 13 (about 7 m in the Alps) | `tiles.mapterhorn.com` |
 
 - Sizes and checksums given by the servers are checked. A download that was cut goes on from where it stopped.
+- Names in `bdtopo/` and `rge_alti/` are free, as long as the name of the file, or of a folder around it, holds the code of the department
+  (`D031`, `D02A`). An archive of BD TOPO can be unpacked there as it is. Of several editions, the newest date wins. For RGE ALTI, only
+  joined `.tif` files are read, not IGN's `.asc` sheets.
 - To get a newer edition, delete the old file and press Download again.
 - Tiles are always drawn whole, so an area can need a neighbouring department. One that holds less than 3 km² is left out.
 - Objects shared by two departments are drawn once.

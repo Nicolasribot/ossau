@@ -26,6 +26,7 @@ PRODUCTS = {                                    # name in map files: (IGN's name
     "bdtopo_france": ("BDTOPO", "bdtopo", r"^BDTOPO_[\d-]+_TOUSTHEMES_GPKG_LAMB93_{zone}_(\d{{4}}-\d\d-\d\d)$", "BD TOPO", 6.2),
     "dem_france": ("RGEALTI", "rge_alti", r"^RGEALTI_[\d-]+_5M_ASC_LAMB93[^_]*_{zone}_(\d{{4}}-\d\d-\d\d)$", "RGE ALTI 5 m", 1.6),
 }
+SHEETS = {"bdtopo_france": ".gpkg", "dem_france": ".tif"}      # the files Ossau reads
 
 
 class Trouble(Exception):
@@ -141,12 +142,43 @@ def kept(conf, folder, start, end):
     return f[-1] if f else None
 
 
+def of_department(conf, name, code):
+    """The newest file of a department, wherever it is in its folder and under any name that holds its code, such as D031:
+    an archive of IGN can be unpacked there as it is."""
+    top, end = os.path.join(conf["library"], PRODUCTS[name][1]), SHEETS[name]
+    code, best = re.compile(rf"(?<![A-Za-z0-9]){code}(?![A-Za-z0-9])", re.I), None
+    for f in glob.glob(os.path.join(glob.escape(top), "**", "*" + end), recursive=True):
+        inside = os.path.relpath(f, top)
+        if code.search(inside):
+            days = re.findall(r"\d{4}-\d\d-\d\d", inside)
+            best = max(best or ("",), (days[-1] if days else "", os.path.getsize(f), f))
+    return best and best[2]
+
+
+def not_used(conf, name):
+    """What lies in the folder of a product and cannot be used: a file without the code of its department, an archive not unpacked."""
+    top, out = os.path.join(conf["library"], PRODUCTS[name][1]), []
+    for x in sorted(os.listdir(top)) if os.path.isdir(top) else []:
+        p = os.path.join(top, x)
+        if x.startswith("."):
+            continue
+        if re.search(r"\.(7z|zip)(\.\d+)?$", x, re.I):
+            out.append(f"{x} (unpack it first)")
+            continue
+        inside = glob.glob(os.path.join(glob.escape(p), "**", "*" + SHEETS[name]), recursive=True) if os.path.isdir(p) else [p] if x.endswith(SHEETS[name]) else []
+        if not inside:
+            if os.path.isdir(p) or not x.endswith(("-wal", "-shm", "-journal", ".xml")):
+                out.append(f"{x} (no {SHEETS[name]} file)")
+        elif not any(re.search(r"(?<![A-Za-z0-9])D\d(\d|A|B|\d\d|\d[AB])(?![A-Za-z0-9])", os.path.relpath(f, top), re.I) for f in inside):
+            out.append(f"{x} (no department code, such as D031, in its name)")
+    return out
+
+
 def wanted(conf, name, bbox):
     """Files of the library that a map needs for one of its data names: list of (what, path or None)."""
     lib = conf["library"]
     if name in PRODUCTS:
-        folder, end = PRODUCTS[name][1], ".gpkg" if name == "bdtopo_france" else ".tif"
-        return [(f"{d['name']} ({c})", kept(conf, folder, f"D{c.zfill(3)}_", end), "D" + c.zfill(3)) for c, d in in_france(bbox).items()]
+        return [(f"{d['name']} ({c})", of_department(conf, name, "D" + c.zfill(3)), "D" + c.zfill(3)) for c, d in in_france(bbox).items()]
     if name == "osm_france":
         return [(r, kept(conf, "osm", r + ".osm.pbf", ""), r) for r in sorted({d["region"] for d in in_france(bbox).values()})]
     if name == "heights":
@@ -333,6 +365,8 @@ def plan(conf, spec, online=True):
             row["outside"] = True
             wrong.append(row["note"])
             continue
+        if name in PRODUCTS and any(not p for _, p, _ in found):
+            row["unused"] = not_used(conf, name)
         if name == "heights":
             miss = [k for _, p, k in found if not p]
             row["here"] = [f"{len(found) - len(miss)} squares"] if len(miss) < len(found) else []
