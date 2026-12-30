@@ -3,7 +3,16 @@
   <img src="docs/logo/logo.svg" width="510" alt="Ossau: topographic maps for your watch and beyond">
 </picture>
 
-**Make your own topographic maps for Garmin watches and for the web, from open data, in the spirit of the great French 1:25 000 maps.**
+**Make your own topographic maps for Garmin watches and for the web, from open data, in the spirit of the French 1:25 000 maps.**
+
+**Made with AI**
+
+All the code and documentation of Ossau were written by Claude, Anthropic's AI model. 
+The code has not been reviewed line by line by a human. Read it before relying on it, and please report what looks wrong.
+
+The libraries and fonts included (MapLibre, PMTiles, Source Sans 3) are the work of their own authors.
+
+**Usage**
 
 Choose an area, choose a style, press *Build map*: the tool downloads the data it needs and gives you one `.img` file to copy to your watch, or a [web map](#web-maps-and-their-viewer) with its viewer. No GIS knowledge needed, and everything runs on your own computer.
 
@@ -20,9 +29,10 @@ The watch in the logo shows the real contours of the [Pic du Midi d'Ossau](https
 These maps exist because of the people of [IGN](https://www.ign.fr), the French national mapping agency. Two things are theirs:
 
 - **The model.** The 1:25 000 map is a masterpiece of clarity, refined by generations of surveyors and cartographers. Our main style only tries to follow its spirit on a screen 3 cm wide. The *Plan* styles owe their colours to the Plan IGN, whose style IGN publishes too.
-- **The data.** The roads, paths, streams, woods, hamlets and ski lifts of the whole country are in **BD TOPO**, and the shape of the ground is in **RGE ALTI**. IGN gives both to everyone under an open licence. That is a remarkable gift.
+- **The data.** The roads, paths, streams, woods, hamlets and ski lifts of the whole country are in **BD TOPO**, and the shape of the ground is in **RGE ALTI**. IGN gives both to everyone under an open licence.
 
-This project is independent: it is neither made nor endorsed by IGN or Garmin. It contains no image of IGN's maps. Everything is redrawn from open data.
+This project is independent: it is neither made nor endorsed by IGN or Garmin. It contains no image of IGN's maps. 
+Everything is redrawn from open data.
 
 Thank you as well to the contributors of [OpenStreetMap](https://www.openstreetmap.org), who map the rest of the world, and to the authors of [mkgmap](https://www.mkgmap.org.uk), which writes the Garmin files.
 
@@ -58,6 +68,8 @@ The two are very close. In the mountains, BD TOPO knows more streams, springs, p
 *Plan, and Plan ski touring below; close up and zoomed out.*
 
 > **Ski touring:** the slope colours are computed, and slightly smoothed. They do not show the flat ground that an avalanche can reach below a slope. When zoomed out, small steep spots are left out: choose your line close up. They never replace the avalanche bulletin and your own eyes.
+
+*Styles are intended to be used at small scales. They diverge from IGN styles at larger scales.*
 
 ## Installing
 
