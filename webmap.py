@@ -17,7 +17,7 @@ STEPS = {24: 3.3, 23: 6, 22: 12, 21: 20, 20: 39, 18: 110, 16: 900}
 TOP = 14                                        # closest level of the tiles; viewers enlarge them beyond
 FONTS = {"small": ("Source Sans 3 Regular", 12), "normal": ("Source Sans 3 Semibold", 14), "large": ("Source Sans 3 Semibold", 18)}
 ITALIC = {"hamlet", "water_name", "stream_name", "valley", "relief", "peak", "pass", "leisure"}
-RANK = {"contour": 0, "contour_index": 1, "contour_out": 1, "gravel": 60, "ramp": 61, "road4": 62, "road3": 63, "road2": 64, "road1": 65, "motorway": 66,
+RANK = {"contour": 0, "contour_ice": 0, "contour_index": 1, "contour_index_ice": 1, "contour_out": 1, "contour_out_ice": 1, "gravel": 60, "ramp": 61, "road4": 62, "road3": 63, "road2": 64, "road1": 65, "motorway": 66,
         "loop": 80, "gr": 81}
 
 
@@ -234,6 +234,7 @@ def translate(style, name, lat, hidden, credit, bounds):
     step = lambda n: ["case", ["==", ["get", "m"], 1], high * n, low * n]
     every = lambda n: ["==", ["%", ["get", "h"], step(n)], 0]
     index = every(t["index_every"])
+    both = lambda k: ["in", ["get", "k"], ["literal", ["contour_ice", "contour_index_ice"] if k.endswith("_ice") else ["contour", "contour_index"]]]
     round_ = {"line-cap": "round", "line-join": "round"}
     looks.sort(key=lambda a: a[0])
     for tier in ([x for x in looks if x[0] < 60], [x for x in looks if x[0] >= 60]):
@@ -241,10 +242,10 @@ def translate(style, name, lat, hidden, credit, bounds):
             if v.get("edge"):
                 put(i + "-edge", k, "line", least, most, {"line-color": col(v["edge_colour"]), "line-width": v["width"] + 2 * v["edge"]}, round_)
         for _, k, v, least, most, i in tier:
-            if k in ("contour", "contour_index"):
-                test = ["all", every(1), ["!", index]] if k == "contour" else index
+            if k in ("contour", "contour_index", "contour_ice", "contour_index_ice"):
+                test = index if "index" in k else ["all", every(1), ["!", index]]
                 layers.append({"id": i, "type": "line", "source": "map", "source-layer": group(k), "minzoom": at(least),
-                               "filter": ["all", ["in", ["get", "k"], ["literal", ["contour", "contour_index"]]], test], "layout": round_,
+                               "filter": ["all", both(k), test], "layout": round_,
                                "paint": {"line-color": col(v["colour"]), "line-width": v["width"] * .8}})
             elif "drawing" in v:
                 images["line-" + k] = art(v["drawing"], col(v["colour"]))
@@ -255,9 +256,9 @@ def translate(style, name, lat, hidden, credit, bounds):
     halo = {"text-halo-color": "rgba(255,255,255,0.85)", "text-halo-width": 1.4}
     along = lambda text, size: {"symbol-placement": "line", "symbol-spacing": 300, "text-field": text, "text-font": [FONTS["small"][0]], "text-size": size}
     for k, v in seen("lines"):
-        if k == "contour_index":
+        if k in ("contour_index", "contour_index_ice"):
             layers.append({"id": k + "-name", "type": "symbol", "source": "map", "source-layer": group(k), "minzoom": at(23),
-                           "filter": ["all", ["in", ["get", "k"], ["literal", ["contour", "contour_index"]]], index],
+                           "filter": ["all", both(k), index],
                            "layout": along(["to-string", ["get", "h"]], 11), "paint": {"text-color": col(v["colour"]), **halo}})
         elif k in ("motorway", "road1", "road2", "road3", "road4"):
             put(k + "-name", k, "symbol", min(23, 24), 24, {"text-color": "#333333", **halo}, along(["get", "n"], 11), [["has", "n"]])

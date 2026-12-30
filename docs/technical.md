@@ -14,7 +14,7 @@ It opens in the browser and works only on this computer. Leave the Terminal wind
 - **Legend**: switch objects on and off; click a name to change its colours, width, symbol, smallest size and the scales where it shows.
 - **Preview here**: draws 5 x 5 km around the centre with the real data. Colours and switches then act at once; contour interval and
   cliff slope need "Update preview". "Watch view" shows the round screen at the scales of the watch.
-- **Build map**: asks for names if something is not saved, then shows the progress. The file is in `output/`.
+- **Build for the watch**, or for the web as chosen above it: asks for names if something is not saved, then shows the progress. The file is in `output/`.
 
 Styles that come with the program are never overwritten: changes are saved as a new style.
 The preview is close to the watch, not identical: label places, line order and screen colours differ a little.
@@ -133,6 +133,9 @@ Styles that come with the program:
 | `ski` | slopes over 30, 35, 40 and 45 degrees, lifts and huts in front |
 | `mtb` | paths and tracks in colour, visible from further away |
 | `light` | no houses, fewer contours and names: smaller files, faster panning |
+
+Contours are cut at the edge of the glaciers and drawn in blue on the ice (classes ending in `_ice`), as on IGN's maps. Slope colours lie over
+the glaciers. The elevation model can be several years old, and the ice has moved since: heights and slopes are less certain there.
 
 Slopes are computed from the elevation model in 5 m cells, slightly smoothed. They help to plan; they do not replace looking at the
 terrain and the avalanche bulletin. In another style than `ski`, switch on the group "Slopes for ski touring".

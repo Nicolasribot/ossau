@@ -75,6 +75,24 @@ def contours(dem, cell, step, index, tidy=.4, least=120):
     return res
 
 
+def by_ice(lines, ice):
+    """Cuts contours at the edge of the glaciers: those on the ground, and those on the ice. lines: (shape, height)."""
+    if ice is None or not lines:
+        return lines, []
+    ground, cold, shapes = [], [], np.array([g for g, _ in lines], dtype=object)
+    shapely.prepare(ice)
+    touch, inside = shapely.intersects(shapes, ice), shapely.covers(ice, shapes)
+    flat = lambda g: [p for p in getattr(g, "geoms", [g]) if p.geom_type == "LineString" and p.length > 0]
+    for (g, z), t, i in zip(lines, touch, inside):
+        if i or not t:
+            (cold if i else ground).append((g, z))
+            continue
+        for out, part in ((ground, g.difference(ice)), (cold, g.intersection(ice))):
+            part = shapely.line_merge(part) if part.geom_type == "MultiLineString" else part
+            out += [(p, z) for p in flat(part)]
+    return ground, cold
+
+
 def cliffs(dem, cell, degrees):
     """Areas steeper than the given angle, as rounded polygons."""
     a, x0, y1 = dem
@@ -157,8 +175,14 @@ class Terrain:
     def draw(self, out, sea=False):
         dem, heights = (self.grid, self.x0, self.y1), getattr(out, "heights", False)          # web tiles keep the height of every contour
         out.mountains = int(self.mountains)
-        if out.shows("cliff"):
-            out.add("cliff", cliffs(dem, self.cell, self.settings["cliff_angle"]))
+        ice = [shapely.make_valid(shapely.force_2d(g)) for g in out.ice if g is not None and not g.is_empty]
+        ice = shapely.union_all(ice) if ice else None
+        if out.shows("cliff"):                          # drawn as rock, so not on ice: there the slope colours tell how steep it is
+            found = cliffs(dem, self.cell, self.settings["cliff_angle"])
+            if ice is not None:
+                shapely.prepare(ice)
+                found = [g.difference(ice) if ice.intersects(g) else g for g in found]
+            out.add("cliff", found)
         if any(out.shows(k) for k in ("slope30", "slope35", "slope40", "slope45")):
             for k, v in slopes(dem, self.cell).items():
                 out.add(k, v)
@@ -167,10 +191,13 @@ class Terrain:
                     out.add(k, v, far=True)
         if sea:
             self.grid[self.grid < .05] = np.nan           # no contours at sea
-        if out.shows("contour") or out.shows("contour_index"):
+        def add(k, lines, named):
+            for name, v in zip((k, k + "_ice"), by_ice(lines, ice)):
+                out.add(name, [g for g, _ in v], [z for _, z in v] if named else None)
+
+        if any(out.shows(k) for k in ("contour", "contour_index", "contour_ice", "contour_index_ice")):
             for k, v in contours(dem, self.cell, self.step, self.settings["index_every"] * self.step, .4 if self.cell <= 5 else 2).items():
-                out.add(k, [g for g, _ in v], [z for _, z in v] if k == "contour_index" or heights else None)
-        if out.shows("contour_out"):                    # fewer and simpler ones when zoomed out, with a spacing of their own
+                add(k, v, k == "contour_index" or heights)
+        if out.shows("contour_out") or out.shows("contour_out_ice"):                    # fewer and simpler ones when zoomed out, with a spacing of their own
             far = self.settings["zoomed_out"][self.mountains]
-            v = contours(dem, self.cell, far, far, 3, 300)["contour_index"]
-            out.add("contour_out", [g for g, _ in v], [z for _, z in v] if heights else None)
+            add("contour_out", contours(dem, self.cell, far, far, 3, 300)["contour_index"], heights)

@@ -15,6 +15,8 @@ class Drawing:
         self.clip, self.ids, self.nodes, self.ways, self.rels, self.n, self.count = clip, {}, [], [], [], 0, {}
         self.tr = Transformer.from_crs(crs, 4326, always_xy=True)
 
+        self.ice = []                               # shapes of the glaciers, set by the source
+
     def new(self):
         self.n += 1
         return self.n

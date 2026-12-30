@@ -3,6 +3,7 @@
   "about": "The pale Plan with slopes over 30 degrees, lifts and huts in front",
   "extends": "plan",
   "terrain": {"cliff_angle": 52},
+  "colours": {"contour_ice": "#8C9BB8", "contour_ice_far": "#AEBCD2"},
   "areas": {
     "slope30": {"show": true},
     "slope35": {"show": true},

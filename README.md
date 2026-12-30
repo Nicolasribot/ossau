@@ -14,7 +14,7 @@ The libraries and fonts included (MapLibre, PMTiles, Source Sans 3) are the work
 
 **Usage**
 
-Choose an area, choose a style, press *Build map*: the tool downloads the data it needs and gives you one `.img` file to copy to your watch, or a [web map](#web-maps-and-their-viewer) with its viewer. No GIS knowledge needed, and everything runs on your own computer.
+Choose an area, choose a style, press *Build*: the tool downloads the data it needs and gives you one `.img` file to copy to your watch, or a [web map](#web-maps-and-their-viewer) with its viewer. No GIS knowledge needed, and everything runs on your own computer.
 
 ![The interface, with a preview of Bagnères-de-Luchon](docs/images/interface.jpg)
 
@@ -145,7 +145,7 @@ The interface opens in your browser. Keep the Terminal window open while you use
 4. **Choose a legend** (the style). You can switch any object on or off, or click its name to change its look.
 5. **Preview**: 5 km close up, or 20 km when zoomed out. It uses the real data. *Watch view* shows the round screen.
 6. **Save as**, with a name of your own. The maps and styles you started from stay as they are.
-7. **Build map**, and watch the tiles go by. You can stop and start again: finished tiles are kept.
+7. **Build for the watch**, and watch the tiles go by. You can stop and start again: finished tiles are kept.
 
 The file is in `output/`; *Finished maps* shows it.
 
@@ -153,7 +153,7 @@ As an idea of the time: one tile takes about half a minute. The south-west quart
 
 ## Web maps and their viewer
 
-The same area can also become a web map, to explore on a big screen, publish, or use in your own application. Next to *Build map*, choose **For: the web, all styles**. Then *Finished maps* and *Open* show it in your browser:
+The same area can also become a web map, to explore on a big screen, publish, or use in your own application. Choose **For: the web, all styles**, then *Build for the web*. Then *Finished maps* and *Open* show it in your browser:
 
 ![The viewer, with the same place in Topo 25, Plan, Ski touring and Mountain bike](docs/images/web.jpg)
 

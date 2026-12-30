@@ -84,7 +84,7 @@ map.on("error", (e) => {
   complained = true;
 });
 
-const RANK = {contour: 0, contour_index: 1, contour_out: 1, gravel: 60, ramp: 61, road4: 62, road3: 63, road2: 64, road1: 65, motorway: 66, loop: 80, gr: 81};
+const RANK = {contour: 0, contour_ice: 0, contour_index: 1, contour_index_ice: 1, contour_out: 1, contour_out_ice: 1, gravel: 60, ramp: 61, road4: 62, road3: 63, road2: 64, road1: 65, motorway: 66, loop: 80, gr: 81};
 
 /** Is this class drawn? The map decides; a style may leave some out, that the map can bring back. */
 const isOn = (k, v = partOf(k)[k]) => !spec.hide?.includes(k) && (v.show !== false || !!spec.show?.includes(k));
@@ -141,7 +141,7 @@ function paintOne(source, low, high) {
     }
   }
   for (const [k, v] of seen("lines")) {
-    if (k !== "contour_index" && !/^(motorway|road\d)$/.test(k)) continue;
+    if (!k.startsWith("contour_index") && !/^(motorway|road\d)$/.test(k)) continue;
     put(k + "-n", "symbol", ["all", ["==", ["get", "k"], k], ["has", "n"]], Math.max(v.from ?? 24, 23), 24,
       {layout: {"symbol-placement": "line", "symbol-spacing": 260, "icon-image": ["concat", `label|${k}|${version}|`, ["get", "n"]], "icon-rotation-alignment": "map"}});
   }
@@ -642,11 +642,13 @@ async function watch() {
 }
 $("log-open").onclick = () => $("log").showModal();
 
+const nameBuild = () => $("build").textContent = $("kind").value === "web" ? "Build for the web" : "Build for the watch";
 $("kind").value = recall("kind") ?? "";
-$("kind").onchange = () => remember("kind", $("kind").value);
+$("kind").onchange = () => { remember("kind", $("kind").value); nameBuild(); };
+nameBuild();
 $("files-open").onclick = attempt(async () => {
   await refresh();
-  $("files-where").textContent = S.files.length ? `In ${S.output}. Copy an .img file to the Garmin folder of the watch; a web map is a folder to put on any web server.` : "No map yet. Press Build map to make one.";
+  $("files-where").textContent = S.files.length ? `In ${S.output}. Copy an .img file to the Garmin folder of the watch; a web map is a folder to put on any web server.` : "No map yet. Press Build to make one.";
   $("files").querySelector("table").replaceChildren(...S.files.map((f) => {
     const go = (t, app) => { const b = el("button", {textContent: t}); b.onclick = attempt(() => ask("show", {file: f.file, app}).catch((e) => { $("files-where").textContent = e.message; })); return b; };
     return el("tr", {}, el("td", {textContent: f.file}), el("td", {textContent: size(f.size)}), el("td", {textContent: new Date(f.time * 1000).toLocaleString([], {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}),

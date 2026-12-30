@@ -265,7 +265,8 @@ class Source:
         o.add("runway", pick(l, aeroway="runway").geometry.buffer(20))
         o.add("scree", pick(a, natural=("scree", "shingle")).geometry)
         o.add("rock", pick(a, natural="bare_rock").geometry)
-        o.add("glacier", pick(a, natural="glacier").geometry)
+        o.ice = pick(a, natural="glacier").geometry.values
+        o.add("glacier", o.ice)
         # ---- water
         water = pick(a, natural="water", waterway=("riverbank", "dock"), landuse=("reservoir", "basin"))
         water = water[~water.below & (water.covered != "yes")]

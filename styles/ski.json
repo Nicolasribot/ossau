@@ -3,7 +3,7 @@
   "about": "Slopes over 30 degrees, lifts and huts in front; roads, paths and buildings held back",
   "extends": "topo25",
   "terrain": {"low_country": 10, "mountains": 10, "cliff_angle": 52},
-  "colours": {"wood": "#E4F7D6", "green": "#A9D690", "open": "#F6FCF0", "contour": "#B98B6E", "contour_far": "#D3BAA9", "home": "#8A6A55"},
+  "colours": {"wood": "#E4F7D6", "green": "#A9D690", "open": "#F6FCF0", "contour": "#B98B6E", "contour_far": "#D3BAA9", "contour_ice": "#7F8FB0", "contour_ice_far": "#A9B9D2", "home": "#8A6A55"},
   "areas": {
     "slope30": {"show": true},
     "slope35": {"show": true},

@@ -137,6 +137,7 @@ class Source:
         hs = hs[hs.position_par_rapport_au_sol.astype(str) != "-1"]
         ice, bog = hs.nature == "Glacier, névé", hs.nature == "Marais"
         o.add("glacier", hs[ice].geometry)
+        o.ice = hs[ice].geometry.values                # its contours are blue
         o.add("marsh", hs[bog].geometry)
         hs = hs[~ice & ~bog]
         o.add("water", hs.geometry)

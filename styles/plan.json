@@ -11,6 +11,8 @@
     "blue": "#447FB3",
     "contour": "#CDB68C",
     "contour_far": "#D3BF98",
+    "contour_ice": "#7FAFD6",
+    "contour_ice_far": "#A3C5E0",
     "magenta": "#B04FC0",
     "relief": "#863831",
     "bank": "#C0A67E",

@@ -171,7 +171,7 @@ def preview(d):
     spec = {**d["map"], "family": 63400, "hide": [], "show": list(load_classes())}
     if d.get("wide"):
         looks = {k: v for part in ("areas", "lines", "points") for k, v in d["style"][part].items()}
-        spec.update(cell=10, show=d["map"].get("show", []), hide=sorted({*d["map"].get("hide", []), *(k for k, v in looks.items() if v.get("from", 24) > 22)} - {"bg", "contour", "contour_index"}))
+        spec.update(cell=10, show=d["map"].get("show", []), hide=sorted({*d["map"].get("hide", []), *(k for k, v in looks.items() if v.get("from", 24) > 22)} - {"bg", "contour", "contour_index", "contour_ice", "contour_index_ice"}))
     job = {"settings": checked(ossau.settings, conf, spec, "preview", [w, s, e, n], d["style"]), "bbox": [w, s, e, n]}
     with tempfile.TemporaryDirectory() as t:
         job["out"] = os.path.join(t, "preview.json")
