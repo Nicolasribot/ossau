@@ -18,9 +18,13 @@ Choose an area, choose a style, press *Build*: the tool downloads the data it ne
 
 ![The interface, with a preview of Bagnères-de-Luchon](docs/images/interface.jpg)
 
-<img src="docs/images/watch_luchon.jpg" width="320" alt="The same area on a Garmin fenix 9 Pro">
+*The interface, with a preview around Bagnères-de-Luchon, in the Pyrenees.*
 
-*Bagnères-de-Luchon, in the Pyrenees: in the interface, then on a fēnix 9 Pro.*
+**On the watch**, a fēnix 9 Pro (click a photo to enlarge it):
+
+| <img src="docs/images/watch_luchon.jpg" width="200" alt="Luchon in the Topo 25 style, on a Garmin fēnix 9 Pro"> | <img src="docs/images/watch_cham.jpeg" width="200" alt="Chamonix in the Ski touring style, on a Garmin fēnix 9 Pro"> | <img src="docs/images/watch_ax_3domaines.jpeg" width="200" alt="Ax 3 Domaines in the Ski touring style, on a Garmin fēnix 9 Pro"> | <img src="docs/images/watch_tlse.jpeg" width="200" alt="South of Toulouse in the Plan style, on a Garmin fēnix 9 Pro"> |
+|:---:|:---:|:---:|:---:|
+| **Luchon**<br>Topo 25, 2 km | **Chamonix**<br>Ski touring, 800 m | **Ax 3 Domaines**<br>Ski touring, 800 m | **South of Toulouse**<br>Plan, 200 m |
 
 The watch in the logo shows the real contours of the [Pic du Midi d'Ossau](https://en.wikipedia.org/wiki/Pic_du_Midi_d%27Ossau), in the Pyrenees, drawn from the same open data as the maps.
 
