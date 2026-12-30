@@ -1,0 +1,10 @@
+{
+  "title": "Luchon Ski",
+  "source": "bdtopo",
+  "data": {"bdtopo": "bdtopo_france", "osm": "osm_france"},
+  "dem": "dem_france",
+  "bbox": [0.45, 42.72, 0.65, 42.84],
+  "family": 63432,
+  "style": "ski",
+  "cell": 5
+}

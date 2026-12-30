@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%TITLE%</title>
+<link rel="icon" type="image/svg+xml" href="lib/icon.svg">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+  html, body, #map { height: 100%; margin: 0; }
+  body { font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", "Noto Sans", sans-serif; color: #1d2b36; }
+  #bar { position: absolute; top: 12px; left: 12px; display: flex; gap: 10px; align-items: center; background: #fff; padding: 7px 12px; border-radius: 3px; box-shadow: 0 0 0 1px #1d2b36; max-width: calc(100% - 90px); }
+  #bar img { width: 26px; height: 26px; }
+  #bar b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  select { font: inherit; color: inherit; height: 32px; border: 1px solid #b4c0ca; border-radius: 3px; background: #fff; }
+  :focus-visible { outline: 2px solid #c4149f; outline-offset: 1px; }
+  #say { position: absolute; inset: auto 12px 40px; margin: auto; max-width: 460px; background: #a3182c; color: #fff; padding: 10px 14px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="bar"><img src="lib/icon.svg" alt=""><b>%TITLE%</b><select id="style" aria-label="Style"></select></div>
+<div id="say" role="status" hidden></div>
+<script src="lib/pmtiles.js"></script>
+<script type="module">
+import * as gl from "./lib/maplibre-gl.mjs";
+const INFO = /*INFO*/null, here = new URL(".", location.href).href;
+const say = (t) => { document.getElementById("say").textContent = t; document.getElementById("say").hidden = !t; };
+if (location.protocol === "file:") say("This page needs a web server. In the app, open it from Finished maps.");
+gl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
+
+/** The styles give addresses from their own folder, so that the whole map can move; MapLibre wants complete ones. */
+async function load(name) {
+  const base = here + "styles/", s = await (await fetch(base + name + ".json")).json();
+  s.sprite = new URL(s.sprite, base).href;
+  s.glyphs = new URL(s.glyphs.replace("{fontstack}/{range}.pbf", ""), base).href + "{fontstack}/{range}.pbf";
+  s.sources.map.url = "pmtiles://" + new URL(s.sources.map.url.replace("pmtiles://", ""), base).href;
+  return s;
+}
+const pick = document.getElementById("style"), asked = new URLSearchParams(location.search).get("style");
+pick.append(...INFO.styles.map(([k, t]) => new Option(t, k)));
+pick.value = INFO.styles.some(([k]) => k === asked) ? asked : INFO.first;
+const [w, s, e, n] = INFO.bounds;
+const map = new gl.Map({container: "map", style: await load(pick.value), bounds: [[w, s], [e, n]], minZoom: 7, maxZoom: 19, hash: true, attributionControl: {compact: true},
+  maxBounds: [[w - 1, s - 1], [e + 1, n + 1]]});
+map.addControl(new gl.NavigationControl(), "top-right");
+map.addControl(new gl.ScaleControl(), "bottom-right");
+map.on("error", (x) => { console.error(x.error); if (/pmtiles|Range|fetch/i.test(x.error?.message ?? "")) say("The tiles cannot be read. The web server must accept partial requests (HTTP Range)."); });
+pick.onchange = async () => map.setStyle(await load(pick.value), {diff: false});
+window.map = map;
+</script>
+</body>
+</html>

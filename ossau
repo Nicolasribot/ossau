@@ -1,0 +1,10 @@
+#!/bin/bash
+# Prepares Python on the first run, then calls ossau.py. Keeps the Mac awake meanwhile.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+java -version > /dev/null 2>&1 || { echo "Java is missing. Install it first:  brew install --cask temurin"; exit 1; }
+PY="$HERE/venv/bin/python"
+[ -x "$PY" ] || python3 -m venv "$HERE/venv" || exit 1
+"$PY" -c "import scipy, contourpy, shapely, pyogrio, geopandas, rasterio, osmium, py7zr, certifi, pmtiles" 2>/dev/null ||
+  "$PY" -m pip install -r "$HERE/requirements.txt" || exit 1
+AWAKE=$(command -v caffeinate)
+exec ${AWAKE:+"$AWAKE" -i} "$PY" -B "$HERE/ossau.py" "$@"

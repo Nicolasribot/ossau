@@ -1,0 +1,14 @@
+{
+  "title": "OSM 25 Andorra",
+  "source": "osm",
+  "data": {"osm": "osm_andorra"},
+  "country": "AD",
+  "area_name": "Andorra",
+  "credit": "OpenStreetMap contributors; heights MDT05, CC-BY 4.0 ign.es",
+  "dem": "dem_andorra",
+  "crs": 25831,
+  "bbox": [1.4, 42.42, 1.79, 42.66],
+  "family": 63421,
+  "style": "topo25",
+  "cell": 5
+}

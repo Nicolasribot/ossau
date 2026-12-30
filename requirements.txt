@@ -1,0 +1,13 @@
+numpy
+scipy
+contourpy
+shapely>=2
+pyproj
+pyogrio
+geopandas
+rasterio
+osmium>=4
+py7zr
+certifi
+tippecanoe
+pmtiles

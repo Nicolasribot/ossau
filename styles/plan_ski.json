@@ -1,0 +1,36 @@
+{
+  "title": "Plan ski touring",
+  "about": "The pale Plan with slopes over 30 degrees, lifts and huts in front",
+  "extends": "plan",
+  "terrain": {"cliff_angle": 52},
+  "areas": {
+    "slope30": {"show": true},
+    "slope35": {"show": true},
+    "slope40": {"show": true},
+    "slope45": {"show": true},
+    "heath": {"show": false},
+    "hedge": {"show": false},
+    "orchard": {"show": false},
+    "vine": {"show": false},
+    "sport": {"show": false},
+    "pool": {"show": false},
+    "greenhouse": {"show": false}
+  },
+  "lines": {
+    "stream_dry": {"show": false},
+    "bank": {"show": false},
+    "levee": {"show": false},
+    "wall": {"show": false},
+    "outline": {"show": false},
+    "bld_edge": {"show": false},
+    "limit": {"show": false},
+    "lift": {"from": 20, "colour": "#303030"}
+  },
+  "points": {
+    "hut": {"from": 20},
+    "shelter": {"from": 22},
+    "cross": {"show": false},
+    "leisure": {"show": false},
+    "water_tower": {"show": false}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Topo 25 classic",
+  "about": "Colours of the older French 1:25 000 sheets",
+  "extends": "topo25",
+  "colours": {
+    "home": "#0A0A0A",
+    "home_far": "#7A7A7A",
+    "public": "#7E7E7E",
+    "industry": "#7E7E7E",
+    "building_edge": "#000000",
+    "road_main": "#FF0638",
+    "road_second": "#FF984E",
+    "road_local": "#FFFFFF",
+    "motorway": "#FF0638",
+    "motorway_edge": "#000000"
+  }
+}

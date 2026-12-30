@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="%TOKEN%">
+<title>Ossau</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<aside id="sheet">
+  <header>
+    <img src="mark.svg" width="34" height="34" alt="Ossau">
+    <label for="map-name">Map</label>
+    <select id="map-name"></select>
+    <button id="map-save">Save as</button>
+  </header>
+
+  <div id="scroll">
+    <section id="area">
+      <h2>Area</h2>
+      <p id="area-text"></p>
+      <div class="row">
+        <button id="draw">Draw area</button>
+        <button id="see-area">Show all</button>
+        <button id="bbox-open" aria-expanded="false">Coordinates</button>
+      </div>
+      <div id="bbox" hidden>
+        <label>West<input id="b0" inputmode="decimal"></label><label>South<input id="b1" inputmode="decimal"></label>
+        <label>East<input id="b2" inputmode="decimal"></label><label>North<input id="b3" inputmode="decimal"></label>
+      </div>
+      <details id="content">
+        <summary>Title on the watch</summary>
+        <input id="title" maxlength="40" aria-label="Title on the watch">
+      </details>
+    </section>
+
+    <section id="sources">
+      <div class="head"><h2>Data</h2><select id="data" aria-label="Data"></select></div>
+      <ul id="needs"></ul>
+      <p id="needs-text"></p>
+      <button id="fetch" hidden></button>
+    </section>
+
+    <section id="legend">
+      <div class="head">
+        <h2>Legend</h2>
+        <select id="style" aria-label="Style"></select>
+        <button id="style-save" hidden>Save style</button>
+      </div>
+      <p id="about"></p>
+      <input id="find" type="search" placeholder="Find an object" aria-label="Find an object">
+      <div id="groups"></div>
+      <details class="group" id="terrain">
+        <summary>Contours and slopes</summary>
+        <label>Contour interval<select id="interval"></select></label>
+        <label>Cliffs drawn above<span><input id="cliff" type="range" min="35" max="65" step="1"><output id="cliff-out"></output></span></label>
+      </details>
+      <details class="group" id="palette">
+        <summary>Shared colours</summary>
+        <p class="hint">A change here applies to every object that uses the colour.</p>
+        <div id="colours"></div>
+      </details>
+    </section>
+  </div>
+
+  <footer>
+    <div id="job" hidden>
+      <div id="job-text" role="status"></div>
+      <progress id="job-bar" max="1" value="0"></progress>
+      <div class="row"><button id="stop">Stop</button><button id="log-open">Details</button></div>
+    </div>
+    <label id="for" for="kind">For <select id="kind"><option value="">my watch (.img)</option><option value="web">the web, all styles (vector tiles)</option></select></label>
+    <div class="row">
+      <button id="build" class="main">Build map</button>
+      <button id="files-open">Finished maps</button>
+    </div>
+  </footer>
+</aside>
+
+<main>
+  <div id="map"></div>
+  <div id="lens" hidden><svg aria-hidden="true"><defs><mask id="hole"><rect width="100%" height="100%" fill="#fff"/><circle cx="50%" cy="50%" r="227" fill="#000"/></mask></defs><rect width="100%" height="100%" mask="url(#hole)"/><circle cx="50%" cy="50%" r="228"/></svg><div id="lens-scale"><b></b><i></i></div></div>
+  <div id="top">
+    <form id="search"><input id="place" type="search" placeholder="Go to a place or 42.79, 0.59" aria-label="Go to a place"></form>
+    <select id="back" aria-label="Background"></select>
+  </div>
+  <div id="view">
+    <button id="preview" class="main">Preview 5 km here</button>
+    <button id="compare" title="Hold to see the background" disabled>Hold to compare</button>
+    <button id="watch" aria-pressed="false">Watch view</button>
+    <span id="steps" hidden><button id="closer" aria-label="Closer">+</button><button id="farther" aria-label="Farther">−</button></span>
+  </div>
+  <div id="say" role="status" hidden></div>
+</main>
+
+<dialog id="ask"><form method="dialog">
+  <h2></h2><p></p>
+  <label id="ask-label">Name<input id="ask-name" autocomplete="off" spellcheck="false"></label>
+  <p id="ask-error" role="alert"></p>
+  <div class="row"><button value="ok" class="main"></button><button value="no" formnovalidate>Cancel</button></div>
+</form></dialog>
+<dialog id="files"><h2>Finished maps</h2><p id="files-where"></p><table></table><div class="row"><button data-close>Close</button></div></dialog>
+<dialog id="log"><h2>Build details</h2><pre></pre><div class="row"><button data-close>Close</button></div></dialog>
+<script type="module" src="page.js"></script>
+</body>
+</html>

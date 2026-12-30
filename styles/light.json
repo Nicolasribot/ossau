@@ -1,0 +1,34 @@
+{
+  "title": "Light",
+  "about": "Fewer objects, for faster panning and smaller files: no houses, 10 m contours",
+  "extends": "topo25",
+  "terrain": {"low_country": 10, "mountains": 20},
+  "areas": {
+    "urban": {"to": 24},
+    "bld": {"show": false},
+    "bld_grey": {"min_area": 400},
+    "bld_public": {"min_area": 400},
+    "hedge": {"show": false},
+    "greenhouse": {"show": false},
+    "sport": {"show": false},
+    "pool": {"show": false},
+    "deck": {"show": false}
+  },
+  "lines": {
+    "bld_edge": {"show": false},
+    "outline": {"show": false},
+    "wall": {"show": false},
+    "bank": {"show": false},
+    "levee": {"show": false},
+    "power": {"show": false},
+    "limit": {"show": false},
+    "stream_dry": {"show": false}
+  },
+  "points": {
+    "hamlet": {"show": false},
+    "stream_name": {"show": false},
+    "cross": {"show": false},
+    "water_tower": {"show": false},
+    "leisure": {"show": false}
+  }
+}

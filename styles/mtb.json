@@ -1,0 +1,34 @@
+{
+  "title": "Mountain bike",
+  "about": "Paths and tracks stand out in colour and stay visible when zoomed out; 10 m contours",
+  "extends": "topo25",
+  "terrain": {"low_country": 10, "mountains": 10},
+  "colours": {"trail": "#C2185B", "track": "#7A3B12", "contour": "#DDB79C", "contour_far": "#E3C9B8"},
+  "areas": {
+    "hedge": {"show": false},
+    "greenhouse": {"show": false},
+    "sport": {"show": false},
+    "pool": {"show": false}
+  },
+  "lines": {
+    "path": {"colour": "trail", "from": 22, "drawing": ["######  ######  ######  ######  ", "######  ######  ######  ######  "]},
+    "track": {"colour": "track", "width": 2},
+    "gravel": {"colour": "track"},
+    "gr": {"show": false},
+    "loop": {"show": false},
+    "steps": {"from": 23},
+    "power": {"show": false},
+    "wall": {"show": false},
+    "outline": {"show": false},
+    "bld_edge": {"show": false},
+    "limit": {"show": false},
+    "bank": {"show": false},
+    "levee": {"show": false}
+  },
+  "points": {
+    "trail_name": {"show": false},
+    "cross": {"show": false},
+    "leisure": {"show": false},
+    "spring": {"from": 23}
+  }
+}

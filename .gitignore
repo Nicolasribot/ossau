@@ -1,0 +1,20 @@
+config.json
+venv/
+work/
+output/
+data/
+__pycache__/
+.DS_Store
+*.img
+*.kmz
+debug/
+tools/
+# your own maps stay yours; these are the examples
+maps/*
+!maps/luchon_topo25.json
+!maps/luchon_mtb.json
+!maps/luchon_ski.json
+!maps/osm25_andorra.json
+!maps/luchon_plan.json
+!maps/luchon_plan_ski.json
+styles/my_*
